@@ -1,0 +1,22 @@
+#!/bin/sh
+# Refuse un message de commit qui ne suit pas Conventional Commits.
+# Git appelle ce script avec le chemin du fichier contenant le message.
+
+fichier="$1"
+sujet=$(head -n 1 "$fichier")
+
+# Messages écrits par Git lui-même : on ne les contrôle pas.
+case "$sujet" in
+  Merge\ *|Revert\ *|fixup!\ *|squash!\ *) exit 0 ;;
+esac
+
+motif='^(feat|fix|chore|docs|test|refactor|style|ci|build|perf|revert)(\([a-z0-9_./-]+\))?!?: .+'
+if printf '%s\n' "$sujet" | grep -Eq "$motif"; then
+  exit 0
+fi
+
+echo "Message de commit refusé : « $sujet »" >&2
+echo "Format attendu : type(portée): description" >&2
+echo "Types : feat, fix, chore, docs, test, refactor, style, ci, build, perf, revert" >&2
+echo "Exemple : feat(hooks): ajoute commit-msg" >&2
+exit 1
