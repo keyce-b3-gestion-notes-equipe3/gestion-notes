@@ -1,3 +1,4 @@
+🌐 **Site du projet :** https://keyce-b3-gestion-notes-equipe3.github.io/gestion-notes/
 # gestion-notes
 
 Petit outil en Python qui calcule les moyennes, les mentions et le classement d'une promotion à partir d'un fichier CSV.
