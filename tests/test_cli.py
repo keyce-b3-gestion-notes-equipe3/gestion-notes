@@ -4,12 +4,10 @@ from gestion_notes.__main__ import main
 
 def test_affichage_admis_ajourne(capsys):
     main(["donnees/exemple.csv"])
-    lignes = capsys.readouterr().out.splitlines()
+    lignes = capsys.readouterr().out.splitlines()[:6]
 
-    assert len(lignes) == 6
     assert lignes[0].endswith("Admis")
     assert lignes[-1].endswith("Ajourné")
-
 
 def test_seuil_admission(tmp_path, capsys):
     fichier = tmp_path / "notes.csv"
@@ -24,3 +22,13 @@ def test_seuil_admission(tmp_path, capsys):
 
     assert lignes[0].endswith("Admis")
     assert lignes[1].endswith("Ajourné")
+
+
+def test_statistiques(capsys):
+    main(["donnees/exemple.csv"])
+    sortie = capsys.readouterr().out
+
+    assert "Moyenne de la promotion : 13.05" in sortie
+    assert "Médiane : 13.00" in sortie
+    assert "Écart : 7.67" in sortie
+    assert "Taux de réussite : 83%" in sortie
