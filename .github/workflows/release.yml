@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Publier la release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@9bb56186c3b09b4f86b1c65136769dd318469633 # v4.1.2
+      - uses: actions/setup-python@f677139bbe7f9c59b41e40162b753c062f5d49a3 # v5.2.0
+        with:
+          python-version: "3.12"
+      - name: Vérifier que le tag correspond à la version du paquet
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python - << 'PY'
+          import os
+          import sys
+          import tomllib
+
+          tag = os.environ["TAG"].removeprefix("v")
+          with open("pyproject.toml", "rb") as f:
+              version = tomllib.load(f)["project"]["version"]
+          if tag != version:
+              sys.exit(f"Le tag v{tag} ne correspond pas à la version {version} de pyproject.toml.")
+          PY
+      - name: Construire le paquet
+        run: |
+          python -m pip install build
+          python -m build
+      - name: Publier la release GitHub
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" dist/* --title "$TAG" --generate-notes --verify-tag
