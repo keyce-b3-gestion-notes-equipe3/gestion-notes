@@ -6,7 +6,8 @@ def classer(etudiants):
     """Renvoie une liste de (rang, nom, moyenne), du meilleur au moins bon.
 
     En cas d'égalité de moyenne, les noms sont classés par ordre alphabétique.
+    Les étudiants sans note sont ignorés.
     """
-    lignes = [(nom, moyenne(notes)) for nom, notes in etudiants.items()]
+    lignes = [(nom, moyenne(notes)) for nom, notes in etudiants.items() if notes]
     lignes.sort(key=lambda ligne: (-ligne[1], ligne[0]))
     return [(rang, nom, moy) for rang, (nom, moy) in enumerate(lignes, start=1)]
