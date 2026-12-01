@@ -1,4 +1,6 @@
-from gestion_notes.export import exporter_csv
+import json
+
+from gestion_notes.export import exporter_csv, exporter_json
 
 
 def test_export(tmp_path):
@@ -7,3 +9,14 @@ def test_export(tmp_path):
     lignes = fichier.read_text(encoding="utf-8").splitlines()
     assert lignes[0] == "rang;nom;moyenne;mention"
     assert lignes[1] == "1;Carine;17.00;Très bien"
+
+
+def test_export_json(tmp_path):
+    fichier = tmp_path / "classement.json"
+    exporter_json([(1, "Carine", 17.0), (2, "Daouda", 28 / 3)], fichier)
+    contenu = fichier.read_text(encoding="utf-8")
+    assert json.loads(contenu) == [
+        {"rang": 1, "nom": "Carine", "moyenne": 17.0, "mention": "Très bien"},
+        {"rang": 2, "nom": "Daouda", "moyenne": 9.33, "mention": "Ajourné"},
+    ]
+    assert "Très bien" in contenu
