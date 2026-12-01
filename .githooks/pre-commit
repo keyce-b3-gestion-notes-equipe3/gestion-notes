@@ -39,4 +39,9 @@ if [ "$bloque" -eq 1 ]; then
   echo "Commit annulé. Retirez le fichier de l'index avec : git rm --cached <fichier>" >&2
   exit 1
 fi
+email=$(git config user.email)
+if [ -z "$email" ] || echo "$email" | grep -qE '@(exemple|example)\.'; then
+  echo "Configure d'abord git config user.email avec l'e-mail de ton compte GitHub." >&2
+  exit 1
+fi
 exit 0
