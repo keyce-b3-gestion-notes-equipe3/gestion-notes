@@ -1,7 +1,11 @@
-# Équipe
+# Équipe — TP Gestion-notes 1.0
 
-Complétez une ligne par membre. Le login GitHub doit être celui qui apparaît dans l'historique des commits.
-
-| Nom et prénom | Login GitHub | Spécialité | Rôle principal dans le projet |
-|---|---|---|---|
-| | | | |
+| Membre | Compte GitHub | Rôle | Pôle principal |
+| :--- | :--- | :--- | :--- |
+| Austriane | @louhanndieupa-code | Chef de groupe | Dépôt, rulesets, Projects, Discussions, release 1.0.0 |
+| Ngassa | @more33aymehd | Hooks et CONTRIBUTING | Hooks Git partagés, .gitattributes, vérification des messages |
+| Ines | @uwayezuben | CI/CD et sécurité | ci.yml, release.yml, Dependabot, actions épinglées |
+| Samira | @Emilia-js | Site et wiki | pages.yml, wiki (Accueil, Installation), EQUIPE.md, README.md |
+| Arrey | @ARREYMPEH | Développeur | Issues de code, rebase, conflits prévus |
+| Ngono | @marilynesamuelle-cyber | Développeur et incidents | Issues de code, hotfix v1.0.1, Journal des incidents |
+| Azazel | @AZAZEL777-ux | Développeur, qualité et bonus IA | Issues de code, bug des ex aequo (git bisect), wiki Conventions, bonus IA |
