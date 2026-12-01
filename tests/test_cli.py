@@ -1,3 +1,4 @@
+import json
 
 from gestion_notes.__main__ import main
 
@@ -32,3 +33,11 @@ def test_statistiques(capsys):
     assert "Médiane : 13.00" in sortie
     assert "Écart : 7.67" in sortie
     assert "Taux de réussite : 83%" in sortie
+def test_option_json(tmp_path):
+    sortie = tmp_path / "classement.json"
+
+    main(["donnees/exemple.csv", "--json", str(sortie)])
+
+    donnees = json.loads(sortie.read_text(encoding="utf-8"))
+    assert len(donnees) == 6
+    assert set(donnees[0]) == {"rang", "nom", "moyenne", "mention"}
