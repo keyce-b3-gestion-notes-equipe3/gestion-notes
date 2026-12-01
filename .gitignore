@@ -17,3 +17,7 @@ Thumbs.db
 
 # Secrets
 .env
+
+# Artefacts de construction (python -m build)
+dist/
+build/
