@@ -40,3 +40,15 @@ def test_cli_option_tri_nom(tmp_path, capsys):
     out = capsys.readouterr().out
     lignes_noms = [line.split()[1] for line in out.splitlines() if line.strip()[:1].isdigit()]
     assert lignes_noms == ["Abena", "Carine", "Daouda"]
+
+
+def test_ex_aequo_insensible_casse_et_accents():
+    etudiants = {"Zoé": [13, 13], "alice": [13, 13], "Émile": [13, 13]}
+    noms = [nom for _, nom, _ in classer(etudiants)]
+    assert noms == ["alice", "Émile", "Zoé"]
+
+
+def test_tri_par_nom_insensible_casse_et_accents():
+    etudiants = {"Zoé": [10, 12], "alice": [10, 12], "Émile": [10, 12]}
+    noms = [nom for _, nom, _ in classer(etudiants, tri="nom")]
+    assert noms == ["alice", "Émile", "Zoé"]
