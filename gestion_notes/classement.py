@@ -1,6 +1,10 @@
 """Classement des étudiants par moyenne."""
 from .notes import moyenne
+import unicodedata
 
+def _cle_nom(nom):
+    decompose = unicodedata.normalize("NFD", nom)
+    return "".join(c for c in decompose if not unicodedata.combining(c)).casefold()
 
 def classer(etudiants, tri="moyenne"):
     """Renvoie une liste de (rang, nom, moyenne).
