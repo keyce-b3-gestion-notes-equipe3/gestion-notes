@@ -80,6 +80,7 @@ def main():
     SORTIE.mkdir()
     (SORTIE / "index.html").write_text(page, encoding="utf-8")
     shutil.copy(RACINE / "site" / "style.css", SORTIE / "style.css")
+    shutil.copy(RACINE / "site" / "app.js", SORTIE / "app.js")
     print(f"Site généré dans {SORTIE} (version {version})")
 
 
