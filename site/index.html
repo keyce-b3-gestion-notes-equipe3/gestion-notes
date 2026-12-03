@@ -1,34 +1,67 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>gestion-notes {{VERSION}}</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Gestion des notes</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
 </head>
+
 <body>
-  <header>
-    <p class="sur-titre">Projet d'équipe · TP final Git et GitHub</p>
-    <h1>gestion-notes</h1>
-    <p class="accroche">Moyennes, mentions et classement d'une promotion, à partir d'un simple fichier CSV.</p>
-    <p class="version">Dernière version : <strong>{{VERSION}}</strong> · <a href="{{URL_RELEASE}}">télécharger</a></p>
-  </header>
-  <main>
-    <section>
-      <h2>Utilisation</h2>
-      <p>Téléchargez le paquet <code>.tar.gz</code> joint à la dernière release, puis :</p>
-      <pre><code>pip install gestion_notes-*.tar.gz
-python -m gestion_notes donnees/exemple.csv</code></pre>
-    </section>
-    <section>
-      <h2>Changements depuis la version précédente</h2>
-      {{CHANGEMENTS}}
-    </section>
-    <section>
-      <h2>L'équipe</h2>
-      {{EQUIPE}}
-    </section>
-  </main>
-  <footer>Page générée par GitHub Actions le {{DATE}} à partir du commit <code>{{COMMIT}}</code>.</footer>
+
+    <header>
+        <p class="sur-titre">PROJET D'ÉQUIPE · TP GIT ET GITHUB</p>
+
+        <h1>Gestion des notes</h1>
+
+        <p class="accroche">
+            Une application pour calculer les moyennes,
+            les mentions et le classement d'une promotion.
+        </p>
+
+        <p class="version">
+            Version : <strong>{{VERSION}}</strong>
+            · <a href="{{URL_RELEASE}}">Télécharger la version Python</a>
+        </p>
+    </header>
+
+    <main>
+
+        <section class="introduction">
+            <h2>Testez l'application</h2>
+
+            <p>
+                Ajoutez des étudiants, saisissez leurs notes,
+                importez un fichier CSV et consultez les résultats
+                calculés automatiquement.
+            </p>
+        </section>
+
+        <!-- L'application JavaScript sera affichée ici -->
+        <div id="application">
+            <p>Chargement de l'application...</p>
+        </div>
+
+        <section class="historique">
+            <h2>Derniers changements</h2>
+            {{CHANGEMENTS}}
+        </section>
+
+        <section class="equipe">
+            <h2>Notre équipe</h2>
+            {{EQUIPE}}
+        </section>
+
+    </main>
+
+    <footer>
+        Site généré automatiquement par GitHub Actions
+        le {{DATE}} à partir du commit {{COMMIT}}.
+    </footer>
+
 </body>
 </html>
