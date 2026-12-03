@@ -12,7 +12,7 @@ jobs:
   review:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@<SHA-complet>   # v4, épinglé par empreinte
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262    # v4, épinglé par empreinte
         with:
           fetch-depth: 0
       - name: Calculer le diff
